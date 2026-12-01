@@ -1,0 +1,15 @@
+# Python env for the tools
+.venv/
+__pycache__/
+
+# Working copies that hold real or test data. Name them *-data.xlsx so they
+# never get committed.
+*-data.xlsx
+*-data.csv
+
+# Synthetic test data from tools/make_test_data.R
+test-data/
+
+# Excel / LibreOffice lock files
+~$*.xlsx
+.~lock.*#

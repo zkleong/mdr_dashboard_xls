@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Block commits of workbooks that still contain data. See tools/check_no_data.py.
+# Checks the staged version of each .xlsx, not the working copy.
+
+top=$(git rev-parse --show-toplevel)
+py="$top/.venv/bin/python"
+[ -x "$top/.venv/Scripts/python.exe" ] && py="$top/.venv/Scripts/python.exe"   # Windows
+if [ ! -x "$py" ]; then
+  echo "pre-commit: $py not found; run tools/setup.sh first." >&2
+  exit 1
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+status=0
+
+while IFS= read -r -d '' f; do
+  staged="$tmp/$(basename "$f")"
+  git show ":$f" > "$staged"
+  if ! report=$("$py" "$top/tools/check_no_data.py" "$staged"); then
+    echo "${report//$staged/$f}" >&2
+    status=1
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACMR -z -- '*.xlsx')
+
+if [ $status -ne 0 ]; then
+  echo "" >&2
+  echo "Commit blocked: clear the data above, re-stage, and commit again." >&2
+fi
+exit $status
