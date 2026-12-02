@@ -5,7 +5,7 @@ project:
 website:
   title: "MDRO Dashboard"
   description: "An Excel workbook for infection prevention and control teams: monthly MDRO incidence and prevalence, charts and a one-page report."
-  site-url: https://zkleong.github.io/mdr_dashboard_xls/
+  site-url: https://zkleong.com/mdr_dashboard_xls/
   repo-url: https://github.com/zkleong/mdr_dashboard_xls
   page-navigation: true
   navbar:
