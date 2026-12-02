@@ -13,3 +13,7 @@ test-data/
 # Excel / LibreOffice lock files
 ~$*.xlsx
 .~lock.*#
+
+# Quarto site build output
+site/_site/
+site/.quarto/

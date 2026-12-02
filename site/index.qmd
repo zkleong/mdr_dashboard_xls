@@ -1,0 +1,70 @@
+---
+title: "MDRO Dashboard"
+toc: false
+---
+
+::: {.column-margin}
+**Download**\
+[mdro-dashboard.xlsx](mdro-dashboard.xlsx){download="mdro-dashboard.xlsx"}
+
+**Needs**\
+Excel 2021 or Microsoft 365
+
+**Links**\
+[Get started](get-started.qmd)\
+[Browse source code](https://github.com/zkleong/mdr_dashboard_xls)\
+[Report a problem](https://github.com/zkleong/mdr_dashboard_xls/issues)
+
+**License**\
+[MIT](https://github.com/zkleong/mdr_dashboard_xls/blob/master/LICENSE)
+
+**Developer**\
+Zhuan Kee Leong\
+[www.zkleong.com](https://www.zkleong.com)
+:::
+
+An Excel workbook for infection prevention and control (IPC) teams. Type in
+each multidrug-resistant organism (MDRO) isolate and the month's total
+inpatients; the workbook works out monthly incidence and prevalence by
+organism, draws the charts, and gives you a one-page report to print. It
+suits any ward or unit.
+
+## Download
+
+[<i class="bi bi-download"></i> Download the workbook (mdro-dashboard.xlsx)](mdro-dashboard.xlsx){.btn .btn-primary .btn-lg download="mdro-dashboard.xlsx"}
+
+The file saves straight to your Downloads folder; you don't need a GitHub
+account. Open it in **Excel 2021 or Microsoft 365** (older versions show
+errors). If Excel opens it in Protected View, click **Enable Editing**.
+
+Save your copy in your hospital's approved IPC folder. Once filled in, it
+holds patient data.
+
+## How to use it
+
+```{=html}
+<video controls preload="metadata" poster="img/poster.jpg" playsinline style="width:100%;border-radius:6px">
+  <source src="how-to-use.mp4" type="video/mp4">
+  Your browser cannot play this video. The steps below cover the same ground.
+</video>
+```
+
+A screen recording of the five steps, about a minute and a half, with no sound.
+
+1. **Monthly report**: type the reporting year in C3.
+2. **Isolates**: add one row per positive specimen, columns A to J.
+3. **Inpatients**: type the month's total inpatients in column B.
+4. **Incidence**: check that "Rows not counted" (L6) is 0.
+5. **Monthly report**: pick the month in C4 and print.
+
+The [Get started](get-started.qmd) page walks through each step with
+screenshots. The **Start here** sheet inside the workbook has the same guide.
+
+![The one-page monthly report for April 2026, made with test data](img/11-report.jpg){fig-alt="Monthly report for April 2026: incidence and prevalence table by organism, then the list of 7 new cases"}
+
+## How incidence is counted
+
+Same patient, same source and same species is one incidence, and a repeat
+in the following month is not counted again. Different species or a
+different source count separately. See
+[How incidence is counted](articles/counting.qmd) for the full rules.

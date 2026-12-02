@@ -100,6 +100,11 @@ open it in RStudio and click Source), paste it into a copy of the workbook
 and compare with `test-data/expected.csv`. `docs/build.md` step 6 has the
 details.
 
+## Contact
+
+Zhuan Kee Leong, [www.zkleong.com](https://www.zkleong.com). Never send a
+filled-in workbook or patient details.
+
 ## Licence
 
 [MIT](LICENSE). The workbook comes with no warranty: check its results

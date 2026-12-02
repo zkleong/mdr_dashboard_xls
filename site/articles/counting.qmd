@@ -1,0 +1,71 @@
+---
+title: "How incidence is counted"
+description: "The rules the workbook follows, with examples. They are also on the Notes sheet."
+---
+
+"Source" is the specimen type, such as BAL or rectal swab. "Species" is the
+organism as picked in Isolates, such as *CRE - Klebsiella pneumoniae*.
+
+## The rules
+
+| Same patient, and | Counts as |
+|---|---|
+| 1. same source, same species | **1 incidence** |
+| 2. same source, different species | **separate incidences** |
+| 3. different source, same species | **separate incidences** |
+| 4. different source, different species | **separate incidences** |
+| 5. same source and species as last month | **0 this month** (it counted last month) |
+
+Only the month before is checked for rule 5. The same isolate in March and
+again in May counts in both months.
+
+## Examples
+
+These use made-up patients.
+
+**Rule 1: one incidence.** Two rectal swabs from the same patient in
+January, both CRE.
+
+| Patient | Specimen date | Source | Organism | Counts |
+|---|---|---|---|---|
+| John, 124 | 7 Jan | Rectal swab | CRE | 1 |
+| John, 124 | 11 Jan | Rectal swab | CRE | (same) |
+
+**Rule 2: two incidences.** One BAL that grew two species.
+
+| Patient | Specimen date | Source | Organism | Counts |
+|---|---|---|---|---|
+| John, 124 | 5 Jan | BAL | *A. baumannii* | 1 |
+| John, 124 | 5 Jan | BAL | CRE | 1 |
+
+**Rule 3: two incidences.** The same species from two sources.
+
+| Patient | Specimen date | Source | Organism | Counts |
+|---|---|---|---|---|
+| John, 124 | 5 Jan | BAL | *A. baumannii* | 1 |
+| John, 124 | 5 Jan | Tracheal aspirate | *A. baumannii* | 1 |
+
+**Rule 5: not counted again.** A repeat in the month after.
+
+| Patient | Specimen date | Source | Organism | Counts |
+|---|---|---|---|---|
+| John, 124 | 7 Dec | Rectal swab | CRE | 1 in December |
+| John, 124 | 11 Jan | Rectal swab | CRE | 0 in January |
+
+This is why you keep last December's rows: January's count needs them.
+
+## Two species from the same group
+
+Rule 2 counts species separately even when they fall in the same chart
+group, such as CRE *K. pneumoniae* and CRE *E. coli* from one BAL. That
+gives 2 CRE incidences.
+
+If your team counts that as 1, change **Notes** cell **G6** from
+**By species** to **By case**. Use one setting for the whole year so the
+months can be compared.
+
+## Prevalence
+
+The prevalence rate for a month is that month's new cases divided by the
+month's total inpatients, times 100. The rate stays blank until total
+inpatients for the month is entered.

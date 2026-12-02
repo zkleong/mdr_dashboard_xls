@@ -1,0 +1,16 @@
+---
+title: "Keeping the data safe"
+description: "The downloaded workbook is empty. Once you fill it in, it holds patient data."
+---
+
+- Keep **one master copy** in your hospital's approved IPC folder. Do not
+  email it or save copies to personal drives or USB sticks.
+- Do not upload a filled-in copy anywhere public, including GitHub.
+- Do not rename, move or delete sheets, and do not insert columns in
+  Isolates. The formulas depend on them.
+- The sheets are protected without a password so nobody types over a
+  formula by accident. Unprotect them from the Review tab only if you need
+  to.
+- Check the results against your institution's reporting requirements
+  before you rely on them. The workbook comes with no warranty
+  ([MIT licence](https://github.com/zkleong/mdr_dashboard_xls/blob/master/LICENSE)).

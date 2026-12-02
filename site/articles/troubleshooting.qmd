@@ -1,0 +1,60 @@
+---
+title: "Fixing problems, new organisms and new years"
+description: "What to do when Rows not counted is not 0, and how to add things the starter lists don't have."
+---
+
+## A row is not counted
+
+On **Incidence**, "Rows not counted" (cell L6) should be 0. If it isn't,
+the list from cell L14 names each row in Isolates and the reason:
+
+| Reason | Fix |
+|---|---|
+| No specimen date | Type the date in column D. |
+| Date typed as text | Retype it as a date, for example 15/3/2026, not "15th March". |
+| Organism not mapped on Lists | Add the organism on the Lists sheet (see below). |
+| Past the limits | Isolates holds 5,000 rows, and 150 in one month. Tell the dashboard owner. |
+
+Correct the rows and the number goes back to 0.
+
+## A new organism
+
+The charts need to know which group each organism counts under. On the
+**Lists** sheet, column K (in red) shows every organism typed in Isolates
+that has no group yet.
+
+For each one, add a row at the bottom of columns B and C: the organism
+exactly as typed in B, and its group from the drop-down in C. Use **OTHER**
+for an MDRO with no chart column. Its rows are counted from then on,
+including the earlier ones.
+
+## Your own wards, sources and organisms
+
+The starter lists on **Lists** (sources in column A, organisms in B and C,
+wards in E) can be edited to match your hospital. Values typed in Isolates
+are added to the drop-downs automatically.
+
+Always pick the existing spelling from the drop-down rather than typing a
+variant ("BAL", not "B.A.L"), or the counts treat them as different
+specimens.
+
+## A new year
+
+1. Keep all the rows in Isolates. Rows from other years stay in the file
+   but are not counted.
+2. On **Inpatients**, under the last row, type the first day of each month
+   in column A (1 Jan 2027, 1 Feb 2027 ... 1 Dec 2027), then the figures in
+   column B as they come in.
+3. On **Monthly report**, change the year in cell **C3**.
+
+## Excel shows errors
+
+The workbook needs **Excel 2021 or Microsoft 365**. Older versions, such as
+Excel 2016 or 2019, lack functions it uses and show `#NAME?` errors. If
+Excel opens the file in Protected View, click **Enable Editing**.
+
+## Still stuck?
+
+Contact the developer through [www.zkleong.com](https://www.zkleong.com).
+Never send a filled-in workbook or any patient details; describe the
+problem, or use a copy with made-up data.

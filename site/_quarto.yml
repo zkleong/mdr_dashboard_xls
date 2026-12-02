@@ -1,0 +1,42 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "MDRO Dashboard"
+  description: "An Excel workbook for infection prevention and control teams: monthly MDRO incidence and prevalence, charts and a one-page report."
+  site-url: https://zkleong.github.io/mdr_dashboard_xls/
+  repo-url: https://github.com/zkleong/mdr_dashboard_xls
+  page-navigation: true
+  navbar:
+    left:
+      - text: Get started
+        href: get-started.qmd
+      - text: Articles
+        menu:
+          - text: How incidence is counted
+            href: articles/counting.qmd
+          - text: Fixing problems, new organisms and new years
+            href: articles/troubleshooting.qmd
+          - text: Keeping the data safe
+            href: articles/data-safety.qmd
+    right:
+      - icon: download
+        text: Download
+        href: mdro-dashboard.xlsx
+      - icon: github
+        href: https://github.com/zkleong/mdr_dashboard_xls
+        aria-label: GitHub
+  page-footer:
+    left: "MDRO Dashboard by [Zhuan Kee Leong](https://www.zkleong.com). MIT licence; no warranty."
+    right: "Screenshots use made-up test patients."
+
+format:
+  html:
+    theme:
+      light: default
+      dark: darkly
+    toc: true
+    toc-title: "On this page"
+    smooth-scroll: true
+    link-external-newwindow: true

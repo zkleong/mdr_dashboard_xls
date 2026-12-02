@@ -1,0 +1,86 @@
+---
+title: "Get started"
+description: "Each month, in five steps."
+---
+
+You only type in two sheets, **Isolates** and **Inpatients**. Everything
+else updates by itself. The sheets are protected without a password, so
+nobody types over a formula by accident.
+
+## 1. Set the reporting year
+
+*Once a year.* On the **Monthly report** sheet, type the year in the yellow
+cell **C3**. Every table, chart and the report switch to that year.
+
+![](img/02-year.jpg){fig-alt="Top of the Monthly report sheet: the year 2026 in yellow cell C3 and the month April in yellow cell C4" width="520"}
+
+::: {.callout-note}
+## Counting method (optional)
+On the **Notes** sheet, leave cell **G6** on **By species**. It only matters
+when one specimen grows two species from the same group, such as CRE
+*K. pneumoniae* and CRE *E. coli* from one BAL: By species counts 2, By case
+counts 1. Use one setting for the whole year.
+:::
+
+## 2. Add each isolate to Isolates
+
+*As results come in.*
+
+- One row per positive specimen, under the last filled row. No empty rows
+  in between.
+- Fill columns **A to J** only. The columns after them fill themselves.
+- Pick ward, source, organism and status from the drop-downs. If a value is
+  missing, type it; Excel asks whether to keep it. Check the spelling, then
+  click Yes.
+- Enter dates as dates, in the same day/month order as the rest of the
+  column.
+- Keep last December's rows. January's count needs them to spot repeats.
+
+![Yellow marks a possible double entry. The colour key is in the header row, cells O1 to Q1.](img/03-isolates.jpg){fig-alt="Isolates sheet with one row per specimen; two identical rows for the same patient are highlighted yellow"}
+
+| Colour | Means |
+|---|---|
+| Red | A required field is blank in a row you have started: id, specimen date, ward, source, organism or status. |
+| Yellow | Possible double entry: the same RN, specimen date, source and organism twice. It is counted once. |
+| Grey | The specimen date is not in the reporting year. Expected for older rows; last December is never grey. |
+
+## 3. Enter the month's total inpatients
+
+*When the census is ready.* On **Inpatients**, type the number of patients
+in the ward during the month in column **B**, on that month's row.
+Prevalence divides by this number.
+
+Leave a month blank until the figure is ready: its rate stays empty instead
+of showing a wrong number. The **Go to** link in cell D1 jumps to the
+reporting year.
+
+![](img/04-inpatients.jpg){fig-alt="Inpatients sheet: month in column A, total inpatients in column B, January 2025 to December 2026" width="320"}
+
+## 4. Check that every row is counted
+
+*Before you report.* On **Incidence**, **Rows not counted** in cell **L6**
+should be **0**. If it is not, the list under it names each problem row: its
+row number in Isolates, its RN and the reason. Correct those rows and it
+goes back to 0. See [Fixing problems](articles/troubleshooting.qmd).
+
+![On the right, each line names the Isolates row to fix and why.](img/06-incidence.jpg){fig-alt="Incidence sheet: new cases per month for each organism group; on the right, Rows not counted shows 3, and the list below it names three Isolates rows with the reason for each"}
+
+## 5. Print the monthly report
+
+*To report.* On **Monthly report**, pick the month in the yellow cell
+**C4**. The page shows each organism's incidence this month, last month and
+year to date, the prevalence rate, and the new cases behind the counts. It
+fits one A4 page: use File, Print.
+
+The **Incidence** and **Prevalence** sheets hold the charts for the whole
+year. Click a chart to copy it into a slide or document.
+
+![](img/11-report.jpg){fig-alt="Monthly report for April 2026: incidence and prevalence table by organism, then the list of 7 new cases"}
+
+## Before you send the report
+
+- [ ] Rows not counted on Incidence is 0.
+- [ ] The month's total inpatients is entered.
+- [ ] The year (C3) and month (C4) on Monthly report are the ones you are
+  reporting.
+- [ ] "Data up to" on the report is the latest specimen date you expect.
