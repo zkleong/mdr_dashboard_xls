@@ -232,7 +232,7 @@ ignores it), never on the template.
 3. Open `inpatients.csv`, copy B2:B25 and paste values into `Inpatients`
    B2 (same months, Jan 2025 to Dec 2026; Nov and Dec 2026 are blank on
    purpose).
-4. For each year, set `Notes!A6` to 2025, then 2026, and check `Incidence`
+4. For each year, set `'Monthly report'!C3` to 2025, then 2026, and check `Incidence`
    C6:J17 and the `Prevalence` rate rows against `expected.csv`. The
    `check` rows at its end give `Incidence` L6 (rows not counted: **3**),
    L9 (Other MDRO) and J2 (UPDATE).
@@ -262,12 +262,12 @@ In both workbooks:
    `Inpatients` ended up frozen at M109. Leave `Inpatients` scrolled to January
    of the current year, and put a link to the reporting year in D1:
    `=IFERROR(HYPERLINK("#Inpatients!A"&MATCH(DATE(Notes!$A$6,1,1),$A:$A,0),"Go to "&Notes!$A$6),"")`.
-   Keep the share copy's look: `Notes!A6` yellow,
+   Keep the share copy's look:
    `Isolates` C, D and F 11 wide (a full date fits; 8.11 showed ########), A and H 20, I 30, VRE line #808080.
 
 Then, in the share copy only:
 
-5. Unlock the cells IPC types in: `Notes!A6`, `'Monthly report'!C4`, `Isolates` A2:J5000, `Inpatients`
+5. Unlock the cells IPC types in: `'Monthly report'!C3:C4`, `Notes!G6`, `Isolates` A2:J5000, `Inpatients`
    B2:B1000, and `Lists` A2:C200 and E2:E200. Add a filter to the `Isolates`
    header row.
 6. Protect every sheet with no password, allowing charts to be selected
@@ -288,8 +288,13 @@ Then, in the share copy only:
 One A4 page for one month, placed before `Incidence`. The script
 deletes and rebuilds it on every run, keeping the month picked in C4.
 
-- **B1** title `="MDRO report: "&$C$4&" "&$C$3`. **C3** `=Notes!$A$6`
-  (the year stays on `Notes` until improvement 6). **C4** month name, a
+- **B1** title `="MDRO report: "&$C$4&" "&$C$3`. **C3** the reporting year,
+  the one cell it is typed in: yellow, unlocked, a whole number 2020..2100.
+  `Notes!A6` is `='Monthly report'!$C$3`, so every formula that reads
+  `Notes!$A$6` (`Incidence!J1`, the grey rule in `Isolates`, the
+  `Inpatients` link) follows it; A6 stays locked. Before deleting the old
+  sheet the script sets A6 back to a plain year, so no `#REF!` is left.
+  **C4** month name, a
   strict drop-down January..December, yellow, unlocked. **C5** `=Incidence!$J$2`.
   **B6** a red warning when `Incidence!L6` > 0.
 - **M4** (column M hidden) is the month number:

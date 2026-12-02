@@ -13,8 +13,8 @@ tables and the incidence and prevalence charts. You only type in two places:
 `Isolates` and `Inpatients`. Everything else updates by itself.
 
 **1. Set the reporting year**
-On the `Notes` sheet, type the year in cell A6 (for example 2025).
-All tables and charts switch to that year.
+On the `Monthly report` sheet, type the year in the yellow cell C3 (for
+example 2025). All tables and charts switch to that year.
 
 **Counting method (optional)**
 On the `Notes` sheet, cell G6 is set to "By species". This only matters when
@@ -103,7 +103,7 @@ See the `Notes` sheet for the rules and worked examples.
 - Limits: up to 5,000 isolates in `Isolates` (many years for one ward) and
   150 isolates in any one month. Anything past these is not counted and
   raises "Rows not counted"; tell the dashboard owner if that happens.
-- To start a new year, keep all the rows and change the year in `Notes` A6.
+- To start a new year, keep all the rows and change the year in `Monthly report` C3.
   Rows from other years stay in the file but are not counted.
 
 Questions or problems: [name and contact of dashboard owner]

@@ -16,11 +16,11 @@ suits any ward or unit.
    and open it in Excel 2021 or Microsoft 365 (it needs LET, XLOOKUP and
    FILTER, which older versions lack).
 2. Follow the **Start here** sheet, the first sheet in the workbook. In short:
-   - **Notes**: set the reporting year in A6.
+   - **Monthly report**: type the reporting year in C3.
    - **Isolates**: one row per positive specimen, columns A to J.
    - **Inpatients**: the month's total inpatients in column B.
    - **Incidence**: check that "Rows not counted" (L6) is 0.
-   - **Monthly report**: pick the month and print.
+   - **Monthly report**: pick the month in C4 and print.
 3. Watch the [1 min 27 s screen recording](docs/media/how-to-use.mp4) of the five steps (no sound).
 
 The sheets are protected without a password, so nobody types over a formula

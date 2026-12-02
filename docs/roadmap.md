@@ -24,7 +24,7 @@ colours in Isolates, and the header-only freeze on Inpatients (see
 
 ## 3. Put the year (and month) where people work
 
-- [ ] The year is set on `Notes!A6` but read on `Incidence`. Move the
+- [x] The year is set on `Notes!A6` but read on `Incidence`. Move the
   selector to the report sheet (or `Incidence`), so that setting the
   year doesn't mean switching sheets. Keep a single source cell that all
   formulas point to.

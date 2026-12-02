@@ -180,9 +180,13 @@ try {
   # from the same patient, source and month: "By species" counts 2 (notes
   # rule 2), "By case" counts 1. The key formula below reads G6.
   $nt = Sheet 'Notes'
+  # The year is typed on Monthly report C3 (step 8); A6 points there once that
+  # sheet is rebuilt. Until then A6 holds a plain year, so deleting the old
+  # report sheet below leaves no #REF! behind.
   # Typed in as text so Excel stores a number. Assigning a PowerShell int to
   # Value2 makes PowerShell cache the wrong type, and later Value2 writes fail.
   $nt.Range('A6').Formula2 = [string](Get-Date).Year
+  $nt.Range('A5').Value2 = 'Reporting year (set it on the Monthly report sheet, cell C3)'
   $nt.Range('G5').Value2 = 'Counting method'
   $g6 = $nt.Range('G6')
   if (-not $g6.Value2) { $g6.Value2 = 'By species' }
@@ -298,7 +302,9 @@ try {
   # --- keep the look of the earlier share copy ----------------------------------
   # The share copy was hand-tuned in places main never was. Building it from
   # main must not lose those, so set them on main too.
-  (Sheet 'Notes').Range('A6').Interior.Color = 65535        # yellow: type the year here
+  # Not yellow: the year is no longer typed here (Monthly report C3 is).
+  (Sheet 'Notes').Range('A6').Interior.ColorIndex = -4142   # no fill
+  (Sheet 'Notes').Range('A6').HorizontalAlignment = -4131   # left, like the old typed text
   # Wide enough for a full date (10/12/2026); at 8.11 Excel showed ########.
   foreach ($c in 'C', 'D', 'F') { $d.Columns($c).ColumnWidth = 11 }
   $d.Columns('A').ColumnWidth = 20; $d.Columns('H').ColumnWidth = 20; $d.Columns('I').ColumnWidth = 30
@@ -334,7 +340,9 @@ try {
   $cp.Range('N2').Formula2 = '=Incidence!J2'
 
   # --- 8. report sheet: one printable A4 page for a month ---------------------------
-  # Rebuilt from scratch each run. Nothing else refers to it.
+  # Rebuilt from scratch each run. Only Notes!A6 refers to it (the year, C3),
+  # and A6 is a plain number until the new sheet exists (set with the counting
+  # method above), so the delete leaves no #REF! behind.
   $MonthNames = 'January','February','March','April','May','June','July','August','September','October','November','December'
   $keepMonth = $null
   if (HasSheet 'Monthly report') { $keepMonth = (Sheet 'Monthly report').Range('C4').Value2; (Sheet 'Monthly report').Delete() }
@@ -347,8 +355,16 @@ try {
   $rp.Range('B1').Formula2 = '="MDRO report: "&$C$4&" "&$C$3'
   $rp.Range('B1').Font.Size = 16; $rp.Range('B1').Font.Bold = $true
   $rp.Range('B3').Value2 = 'Year'
-  $rp.Range('C3').Formula2 = '=Notes!$A$6'
-  $rp.Range('D3').Value2 = 'change on the Notes sheet, cell A6'
+  # The one cell the year is typed in. Notes!A6 mirrors it, and every year
+  # formula (Incidence!J1, the month sheets, the grey rule in Isolates, the
+  # Inpatients link) still reads Notes!A6, so none of them change.
+  $rp.Range('C3').Formula2 = [string]$Year
+  $rp.Range('C3').Interior.Color = 65535   # yellow: type here
+  $v = $rp.Range('C3').Validation
+  $v.Add(1, 1, 1, '2020', '2100')          # whole number between
+  $v.ErrorTitle = 'Year'; $v.ErrorMessage = 'Type the reporting year as four digits, for example 2026.'
+  $rp.Range('D3').Value2 = 'type the year'
+  $nt.Range('A6').Formula2 = "='Monthly report'!`$C`$3"
   $rp.Range('B4').Value2 = 'Month'
   $last = (Get-Date).AddMonths(-1).Month   # default: the month just ended
   $rp.Range('C4').Value2 = if ($keepMonth) { $keepMonth } else { $MonthNames[$last - 1] }
@@ -398,7 +414,7 @@ try {
   $rp.Range('B19:F19').Borders.Item(8).LineStyle = 1     # top edge
   $rp.Range('B11:F19').Borders.Item(9).LineStyle = 1     # bottom edge
   $rp.Range('B20').Value2 = 'Incidence: new cases counted by the rules on Notes. Prevalence rate: this month''s cases / total inpatients x 100.'
-  $rp.Range('B21').Value2 = 'Last month for January is December of the year before: set that year on Notes to see it.'
+  $rp.Range('B21').Value2 = 'Last month for January is December of the year before: set that year in C3 to see it.'
   $rp.Range('B20:B21').Font.Italic = $true; $rp.Range('B20:B21').Font.Size = 8
 
   # The new cases behind this month's counts: one line per key that is new
@@ -496,8 +512,8 @@ try {
   $d.Range('A1:M1').AutoFilter() | Out-Null
   $t.Range('B2:B1000').Locked = $false
   $t.Range("A$($n+2):A1000").Locked = $false   # so IPC can add the next year's months
-  (Sheet 'Notes').Range('A6,G6').Locked = $false
-  $rp.Range('C4').Locked = $false                            # report month
+  (Sheet 'Notes').Range('G6').Locked = $false               # A6 stays locked: it mirrors the report
+  $rp.Range('C3:C4').Locked = $false                         # report year and month
   $Lst.Range("A2:C$ListEnd,E2:E$ListEnd").Locked = $false   # starter lists + organism map
   function Protect($ws, $filter) {
     # Protect(Password, DrawingObjects, Contents, Scenarios, UserInterfaceOnly,

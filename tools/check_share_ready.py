@@ -292,7 +292,7 @@ def check_data_tin(wb, year):
         if isinstance(c.value, (dt.date, dt.datetime)):
             have.add((c.value.year, c.value.month, c.value.day))
     if not isinstance(year, int):
-        return fail(f"Notes!A6 year is {year!r}, not a number")
+        return fail(f"Monthly report!C3 year is {year!r}, not a number")
     missing = [f"{year}-{m:02d}" for m in range(1, 13) if (year, m, 1) not in have]
     if (year - 1, 12, 1) not in have:
         missing.insert(0, f"{year - 1}-12")
@@ -336,11 +336,17 @@ def check_protection(wb):
     for name in ["Incidence", "Prevalence"] + [month_sheet(m) for m in MONTHS]:
         if name in wb.sheetnames and not wb[name].protection.sheet:
             fail(f"{name} is not protected")
+    if "Monthly report" in wb.sheetnames:
+        ws = wb["Monthly report"]
+        if ws.protection.sheet and not unlocked(ws, "C3"):
+            fail("Monthly report is protected but C3 (the year) is locked, so "
+                 "IPC cannot change the year")
     if "Notes" in wb.sheetnames:
         ws = wb["Notes"]
-        if ws.protection.sheet and not unlocked(ws, "A6"):
-            fail("notes is protected but A6 (the year) is locked, so IPC "
-                 "cannot change the year")
+        if formula(ws["A6"]).replace("$", "") != "='MONTHLYREPORT'!C3":  # formula() drops spaces
+            fail(f"Notes!A6 is {ws['A6'].value!r}; it must be "
+                 "='Monthly report'!$C$3 so the year typed on the report "
+                 "reaches every sheet (step 8)")
         if ws["G6"].value not in ("By species", "By case"):
             fail(f"Notes!G6 counting method is {ws['G6'].value!r}, expected "
                  "'By species' or 'By case'")
@@ -382,7 +388,8 @@ def main(paths):
             warnings.simplefilter("ignore", UserWarning)
             wb = openpyxl.load_workbook(path)
             data = data_problems(path)
-        year = wb["Notes"]["A6"].value if "Notes" in wb.sheetnames else None
+        year = (wb["Monthly report"]["C3"].value
+                if "Monthly report" in wb.sheetnames else None)
         for msg in data:
             fail(f"holds data: {msg}")
         check_lists(wb)
