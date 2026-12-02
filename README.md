@@ -21,7 +21,7 @@ suits any ward or unit.
    - **Inpatients**: the month's total inpatients in column B.
    - **Incidence**: check that "Rows not counted" (L6) is 0.
    - **Monthly report**: pick the month in C4 and print.
-3. Watch the [1 min 27 s screen recording](docs/media/how-to-use.mp4) of the five steps (no sound).
+3. Watch the [1 min 30 s screen recording](docs/media/how-to-use.mp4) of the five steps (no sound).
 
 The sheets are protected without a password, so nobody types over a formula
 by accident. Unprotect them from the Review tab if you need to.
