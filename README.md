@@ -10,11 +10,19 @@ suits any ward or unit.
 
 *All screenshots use made-up test patients.*
 
+## Download
+
+### [⬇ Download the workbook (mdro-dashboard.xlsx)](https://github.com/zkleong/mdr_dashboard_xls/raw/master/workbook/mdro-dashboard.xlsx)
+
+Click the link above. The file saves straight to your Downloads folder; you
+don't need a GitHub account. Open it in **Excel 2021 or Microsoft 365**
+(older versions show errors). If Excel opens it in Protected View, click
+**Enable Editing**.
+
 ## Use it
 
-1. Download [`workbook/mdro-dashboard.xlsx`](workbook/mdro-dashboard.xlsx)
-   and open it in Excel 2021 or Microsoft 365 (it needs LET, XLOOKUP and
-   FILTER, which older versions lack).
+1. Save your copy of the workbook in your hospital's approved IPC folder,
+   not on your desktop or a USB stick: once filled in, it holds patient data.
 2. Follow the **Start here** sheet, the first sheet in the workbook. In short:
    - **Monthly report**: type the reporting year in C3.
    - **Isolates**: one row per positive specimen, columns A to J.
