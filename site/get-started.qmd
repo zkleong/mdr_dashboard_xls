@@ -5,7 +5,8 @@ description: "Each month, in five steps."
 
 You only type in two sheets, **Isolates** and **Inpatients**. Everything
 else updates by itself. The sheets are protected without a password, so
-nobody types over a formula by accident.
+nobody types over a formula by accident. To change something else, see
+[how to unprotect a sheet](articles/troubleshooting.qmd#unprotect).
 
 ## 1. Set the reporting year
 

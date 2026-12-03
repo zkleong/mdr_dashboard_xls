@@ -47,6 +47,35 @@ specimens.
    column B as they come in.
 3. On **Monthly report**, change the year in cell **C3**.
 
+## Excel says the cell is protected {#unprotect}
+
+This is expected on cells that hold formulas. You don't need to
+unprotect anything to fill in Isolates (A to J) or Inpatients, edit the
+starter lists on **Lists**, or change the year, month or counting method.
+
+To change something else, such as a title, a chart or a formula:
+
+1. Save a backup copy in the same approved IPC folder.
+2. Open the sheet you want to change. On the **Review** tab, click
+   **Unprotect Sheet**. There is no password. Only that sheet is
+   unprotected.
+3. Make the change.
+4. On the **Review** tab, click **Protect Sheet**. Leave the password empty.
+   In the list, keep the two **Select** boxes ticked, and tick **Format
+   columns**, **Format rows** and **Edit objects** (so charts can still be
+   copied). On Isolates, also tick **Use AutoFilter**. Click **OK**.
+5. Check that the counts still look right.
+
+Sheets also can't be renamed, moved, added or deleted, because the workbook
+structure is protected. Leave that on: **Review**, **Protect Workbook** turns
+it off, but the formulas depend on the sheets staying as they are.
+
+::: {.callout-warning}
+While a sheet is unprotected, nothing stops you typing over a formula.
+Don't insert or delete columns in Isolates. If you break something, press
+**Ctrl+Z** or go back to your backup.
+:::
+
 ## Excel shows errors
 
 The workbook needs **Excel 2021 or Microsoft 365**. Older versions, such as

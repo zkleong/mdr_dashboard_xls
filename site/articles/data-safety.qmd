@@ -9,8 +9,9 @@ description: "The downloaded workbook is empty. Once you fill it in, it holds pa
 - Do not rename, move or delete sheets, and do not insert columns in
   Isolates. The formulas depend on them.
 - The sheets are protected without a password so nobody types over a
-  formula by accident. Unprotect them from the Review tab only if you need
-  to.
+  formula by accident. Unprotect them only if you need to, and
+  protect them again afterwards: see
+  [how to unprotect a sheet](troubleshooting.qmd#unprotect).
 - Check the results against your institution's reporting requirements
   before you rely on them. The workbook comes with no warranty
   ([MIT licence](https://github.com/zkleong/mdr_dashboard_xls/blob/master/LICENSE)).
